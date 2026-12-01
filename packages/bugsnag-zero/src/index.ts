@@ -19,7 +19,6 @@ import type { ReactPluginResult } from './react';
 import { safeFilter } from './safe-filter';
 import { toExceptions } from './to-exceptions';
 
-// oxlint-disable-next-line typescript/no-unsafe-declaration-merging
 export class BugsnagStatic implements ExtendedClientApi {
   private breadcrumbs: Array<Breadcrumb> = [];
   private config: Config | undefined;
@@ -335,6 +334,9 @@ export class BugsnagStatic implements ExtendedClientApi {
     this.postErrorCallbacks.delete(fn);
   }
 
+  getPlugin(id: 'react'): ReactPluginResult | undefined;
+  getPlugin(id: 'redactKeys'): RedactKeysPluginResult | undefined;
+  getPlugin(id: string): unknown;
   getPlugin(name: string): unknown {
     return this.plugins.find((plugin) => plugin.name === name)?.plugin;
   }
@@ -402,9 +404,3 @@ export { FetchDelivery } from './fetch-delivery';
 // Utilities for external plugins
 export { parseUserAgent } from './simple-ua-parser';
 export { toExceptions };
-
-export interface BugsnagStatic {
-  getPlugin(id: 'react'): ReactPluginResult | undefined;
-  getPlugin(id: 'redactKeys'): RedactKeysPluginResult | undefined;
-  getPlugin(id: string): unknown;
-}
