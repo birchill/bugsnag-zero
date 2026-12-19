@@ -24,7 +24,7 @@
     "husky": "9.1.7",
     "nano-staged": "1.0.2",
     "oxlint": "1.98.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxlint-tsgolint": "7.1.2000",
     "prettier": "3.10.3",
     "tsdown": "0.23.10",
     "tslib": "2.9.1",
